@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARL DISKA MACHINERY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0a3d62;
+            --secondary-blue: #1e90ff;
+            --dark-bg: #1e272e;
+            --light-bg: #f5f6fa;
+            --metal-grey: #dcdde1;
+            --white: #ffffff;
+            --accent-cyan: #00d2d3;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-bg);
+            line-height: 1.6;
+            transition: direction 0.3s;
+        }
+
+        /* Header & Navbar */
+        header {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px;
+            border-radius: 30px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--dark-bg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 61, 98, 0.85), rgba(30, 39, 46, 0.9)), url('image1.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--metal-grey);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-blue);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, background 0.3s;
+            margin: 5px;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background: var(--accent-cyan);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* Section General */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h3 {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h3::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: var(--accent-cyan);
+            bottom: 0;
+            right: 20%;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #555;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 4px solid var(--secondary-blue);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+        }
+
+        .service-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        /* Machines Gallery */
+        .machines-section {
+            background: var(--white);
+        }
+
+        .machines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .machine-card {
+            background: var(--light-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .machine-card:hover {
+            transform: scale(1.02);
+        }
+
+        .machine-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary-blue);
+        }
+
+        .machine-info {
+            padding: 25px;
+        }
+
+        .machine-info h4 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .machine-info p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .features-list li i {
+            color: var(--accent-cyan);
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(rgba(10, 61, 98, 0.9), rgba(30, 39, 46, 0.9)), url('logo.jpg') center/cover fixed;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 5%;
+        }
+
+        .about-section h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-cyan);
+        }
+
+        .about-section p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 5%;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.1);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--white);
+            transition: background 0.3s, transform 0.3s;
+            font-weight: 600;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .contact-item.whatsapp-btn {
+            background: var(--whatsapp);
+            color: #fff;
+        }
+
+        .contact-item.whatsapp-btn:hover {
+            background: #128C7E;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+        }
+
+        /* Floating WhatsApp */
+        .floating-wa {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 2000;
+            text-decoration: none;
+            transition: transform 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; padding: 10px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 0.85rem; }
+            .hero-content h2 { font-size: 2rem; }
+            .hero { margin-top: 110px; }
+            .floating-wa { bottom: 15px; left: 15px; width: 50px; height: 50px; font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="logo.jpg" alt="DISKA Logo" onerror="this.src='https://via.placeholder.com/50x50/0a3d62/ffffff?text=D'">
+            <div class="logo-text">
+                <h1>SARL DISKA</h1>
+                <span data-i18n="header_sub">ENGINEERING & MACHINERY MANUFACTURING</span>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="#services" data-i18n="nav_services">خدماتنا</a></li>
+                <li><a href="#machines" data-i18n="nav_machines">آلاتنا</a></li>
+                <li><a href="#about" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLang('ar')">AR</button>
+            <button class="lang-btn" onclick="setLang('en')">EN</button>
+            <button class="lang-btn" onclick="setLang('fr')">FR</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h2 data-i18n="hero_title">الابتكار في صناعة آلات الغذاء</h2>
+            <p data-i18n="hero_desc">تصميم وتصنيع آلات هندسية متطورة، أنظمة أتمتة صناعية، وحلول مخصصة لصناعة الأجبان والمواد الغذائية بأعلى معايير الجودة العالمية (Inox AISI 304/316).</p>
+            <a href="#machines" class="btn" data-i18n="hero_btn1">استكشف آلاتنا</a>
+            <a href="#contact" class="btn btn-outline" data-i18n="hero_btn2">تواصل معنا</a>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title">
+            <h3 data-i18n="services_title">مجالات عملنا</h3>
+            <p data-i18n="services_sub">حلول متكاملة من الفكرة إلى التصنيع والتشغيل</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-gears"></i>
+                <h4 data-i18n="srv1_title">آلات مخصصة</h4>
+                <p data-i18n="srv1_desc">تصميم وتصنيع ماكينات خاصة حسب طلب العميل لتناسب خطوط الإنتاج المختلفة.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-robot"></i>
+                <h4 data-i18n="srv2_title">الأتمتة الصناعية</h4>
+                <p data-i18n="srv2_desc">أنظمة تحكم دقيقة تعمل باللمس، أنظمة هيدروليكية وهوائية، ومحركات Stepper.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h4 data-i18n="srv3_title">خدمات هندسية</h4>
+                <p data-i18n="srv3_desc">استشارات هندسية، صيانة، وتطوير للآلات الصناعية لضمان استمرارية الإنتاج.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Machines Section -->
+    <section class="machines-section" id="machines">
+        <div class="section-title">
+            <h3 data-i18n="machines_title">أحدث آلاتنا</h3>
+            <p data-i18n="machines_sub">مجهزة بالكامل بالستانلس ستيل الغذائي وأنظمة تحكم متطورة</p>
+        </div>
+        <div class="machines-grid">
+            
+            <!-- Machine 1 -->
+            <div class="machine-card">
+                <img src="image1.jpg" alt="Cheese Cutting Machine" class="machine-img">
+                <div class="machine-info">
+                    <h4 data-i18n="m1_title">ماكينة تقطيع الجبن الهيدروليكية</h4>
+                    <p data-i18n="m1_desc">مصممة لتقطيع دقيق وعالي السعة لجميع أنواع الجبن (الصلبة ونصف الصلبة).</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m1_f1">نظام هيدروليكي قوي ومستقر</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m1_f2">هيكل من الستانلس ستيل AISI 304/316</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m1_f3">قطع نظيف ومتجانس</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Machine 2 -->
+            <div class="machine-card">
+                <img src="image2.jpg" alt="Wax Melter and Cheese Dipping" class="machine-img">
+                <div class="machine-info">
+                    <h4 data-i18n="m2_title">ماكينة إذابة الشمع وغمس الجبن</h4>
+                    <p data-i18n="m2_desc">مثالية لأجبان إيدام وجودة وما شابهها للحصول على تغليف مثالي وحماية عالية.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m2_f1">تحكم أوتوماتيكي بدرجة حرارة الشمع</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m2_f2">تحكم أوتوماتيكي في وقت الغمس</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m2_f3">نظام تحكم هوائي دقيق</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Machine 3 -->
+            <div class="machine-card">
+                <img src="image3.jpg" alt="2 Cute Cheese Cutter" class="machine-img">
+                <div class="machine-info">
+                    <h4 data-i18n="m3_title">ماكينة التقطيع المزدوجة HC-25P</h4>
+                    <p data-i18n="m3_desc">جديدنا لتقطيع أجبان الشيدر، الجودة، والإيدام بمختلف الأحجام المحلية والمستوردة.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m3_f1">إنتاجية عالية ودقة في التقطيع</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m3_f2">تعمل بنظام هوائي (Pneumatic)</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m3_f3">قابلة للتكيف مع أحجام مختلفة</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Machine 4 -->
+            <div class="machine-card">
+                <img src="image4.jpg" alt="Round Cheese Cutting Machine" class="machine-img">
+                <div class="machine-info">
+                    <h4 data-i18n="m4_title">ماكينة تقطيع الأجبان المستديرة الأوتوماتيكية</h4>
+                    <p data-i18n="m4_desc">تقطيع متساوٍ ووزن دقيق للأجبان الدائرية (إيدام، جودة...) بتحكم كامل.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m4_f1">تحكم دقيق بزاوية القطع (محرك Stepper)</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m4_f2">وزن دقيق ومستمر لكل قطعة</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m4_f3">شاشة لمس Siemens سهلة الاستخدام</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="m4_f4">هيكل Inox غذائي AISI 304</span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About / Banner Section -->
+    <div class="about-section" id="about">
+        <h3>DISKA MACHINERY</h3>
+        <p data-i18n="about_p1">نحن متخصصون في حلول الآلات المخصصة والخدمات الهندسية للأتمتة الصناعية، المعالجة الميكانيكية، والتصنيع. نضع خبرتنا بين يديكم لبناء خطوط إنتاج غذائية متطورة وآمنة.</p>
+        <p data-i18n="about_p2"><strong>رؤيتنا:</strong> الابتكار في صناعة آلات الغذاء لضمان جودة وكفاءة أعلى لعملائنا.</p>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h3 data-i18n="contact_title">تواصل معنا الآن</h3>
+        <p data-i18n="contact_sub">فريقنا جاهز للإجابة على استفساراتكم وتقديم الحلول المناسبة لمشروعكم.</p>
+        <div class="contact-grid">
+            <a href="https://wa.me/213661101815" target="_blank" class="contact-item whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> +213 661 10 18 15
+            </a>
+            <a href="https://wa.me/213771101816" target="_blank" class="contact-item whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> +213 771 10 18 16
+            </a>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/213661101815" target="_blank" class="floating-wa" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p data-i18n="footer">© 2024 SARL DISKA MACHINERY. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const translations = {
+            ar: {
+                header_sub: "ENGINEERING & MACHINERY MANUFACTURING",
+                nav_home: "الرئيسية",
+                nav_services: "خدماتنا",
+                nav_machines: "آلاتنا",
+                nav_about: "من نحن",
+                nav_contact: "اتصل بنا",
+                hero_title: "الابتكار في صناعة آلات الغذاء",
+                hero_desc: "تصميم وتصنيع آلات هندسية متطورة، أنظمة أتمتة صناعية، وحلول مخصصة لصناعة الأجبان والمواد الغذائية بأعلى معايير الجودة العالمية (Inox AISI 304/316).",
+                hero_btn1: "استكشف آلاتنا",
+                hero_btn2: "تواصل معنا",
+                services_title: "مجالات عملنا",
+                services_sub: "حلول متكاملة من الفكرة إلى التصنيع والتشغيل",
+                srv1_title: "آلات مخصصة",
+                srv1_desc: "تصميم وتصنيع ماكينات خاصة حسب طلب العميل لتناسب خطوط الإنتاج المختلفة.",
+                srv2_title: "الأتمتة الصناعية",
+                srv2_desc: "أنظمة تحكم دقيقة تعمل باللمس، أنظمة هيدروليكية وهوائية، ومحركات Stepper.",
+                srv3_title: "خدمات هندسية",
+                srv3_desc: "استشارات هندسية، صيانة، وتطوير للآلات الصناعية لضمان استمرارية الإنتاج.",
+                machines_title: "أحدث آلاتنا",
+                machines_sub: "مجهزة بالكامل بالستانلس ستيل الغذائي وأنظمة تحكم متطورة",
+                m1_title: "ماكينة تقطيع الجبن الهيدروليكية",
+                m1_desc: "مصممة لتقطيع دقيق وعالي السعة لجميع أنواع الجبن (الصلبة ونصف الصلبة).",
+                m1_f1: "نظام هيدروليكي قوي ومستقر",
+                m1_f2: "هيكل من الستانلس ستيل AISI 304/316",
+                m1_f3: "قطع نظيف ومتجانس",
+                m2_title: "ماكينة إذابة الشمع وغمس الجبن",
+                m2_desc: "مثالية لأجبان إيدام وجودة وما شابهها للحصول على تغليف مثالي وحماية عالية.",
+                m2_f1: "تحكم أوتوماتيكي بدرجة حرارة الشمع",
+                m2_f2: "تحكم أوتوماتيكي في وقت الغمس",
+                m2_f3: "نظام تحكم هوائي دقيق",
+                m3_title: "ماكينة التقطيع المزدوجة HC-25P",
+                m3_desc: "جديدنا لتقطيع أجبان الشيدر، الجودة، والإيدام بمختلف الأحجام المحلية والمستوردة.",
+                m3_f1: "إنتاجية عالية ودقة في التقطيع",
+                m3_f2: "تعمل بنظام هوائي (Pneumatic)",
+                m3_f3: "قابلة للتكيف مع أحجام مختلفة",
+                m4_title: "ماكينة تقطيع الأجبان المستديرة الأوتوماتيكية",
+                m4_desc: "تقطيع متساوٍ ووزن دقيق للأجبان الدائرية (إيدام، جودة...) بتحكم كامل.",
+                m4_f1: "تحكم دقيق بزاوية القطع (محرك Stepper)",
+                m4_f2: "وزن دقيق ومستمر لكل قطعة",
+                m4_f3: "شاشة لمس Siemens سهلة الاستخدام",
+                m4_f4: "هيكل Inox غذائي AISI 304",
+                about_p1: "نحن متخصصون في حلول الآلات المخصصة والخدمات الهندسية للأتمتة الصناعية، المعالجة الميكانيكية، والتصنيع. نضع خبرتنا بين يديكم لبناء خطوط إنتاج غذائية متطورة وآمنة.",
+                about_p2: "<strong>رؤيتنا:</strong> الابتكار في صناعة آلات الغذاء لضمان جودة وكفاءة أعلى لعملائنا.",
+                contact_title: "تواصل معنا الآن",
+                contact_sub: "فريقنا جاهز للإجابة على استفساراتكم وتقديم الحلول المناسبة لمشروعكم.",
+                footer: "© 2024 SARL DISKA MACHINERY. جميع الحقوق محفوظة."
+            },
+            en: {
+                header_sub: "ENGINEERING & MACHINERY MANUFACTURING",
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_machines: "Machines",
+                nav_about: "About",
+                nav_contact: "Contact",
+                hero_title: "Innovation in Food Machinery",
+                hero_desc: "Design and manufacturing of advanced engineering machines, industrial automation systems, and custom solutions for the cheese and food industry with AISI 304/316 Inox standards.",
+                hero_btn1: "Explore Machines",
+                hero_btn2: "Contact Us",
+                services_title: "Our Services",
+                services_sub: "Integrated solutions from concept to manufacturing and operation",
+                srv1_title: "Custom Machines",
+                srv1_desc: "Design and manufacture of special machines according to client needs for various production lines.",
+                srv2_title: "Industrial Automation",
+                srv2_desc: "Precise touch control systems, hydraulic and pneumatic systems, and Stepper motors.",
+                srv3_title: "Engineering Services",
+                srv3_desc: "Engineering consulting, maintenance, and upgrading of industrial machines for continuous production.",
+                machines_title: "Latest Machines",
+                machines_sub: "Fully equipped with food-grade stainless steel and advanced control systems",
+                m1_title: "Hydraulic Cheese Cutting Machine",
+                m1_desc: "Designed for precision cutting and high capacity for all types of cheese (hard and semi-hard).",
+                m1_f1: "Powerful and stable hydraulic system",
+                m1_f2: "Stainless steel structure AISI 304/316",
+                m1_f3: "Clean and uniform slices",
+                m2_title: "Wax Melter & Cheese Dipping Machine",
+                m2_desc: "Ideal for Edam, Gouda and similar cheeses for perfect coating and high protection.",
+                m2_f1: "Automatic temperature control for wax",
+                m2_f2: "Automatic dipping time control",
+                m2_f3: "Pneumatic control system",
+                m3_title: "2 Cute Cheese Cutter HC-25P",
+                m3_desc: "Our new product for cutting Cheddar, Gouda, Edam and similar cheeses in various sizes.",
+                m3_f1: "High productivity and precision cutting",
+                m3_f2: "Pneumatic system",
+                m3_f3: "Adaptable to different sizes",
+                m4_title: "Automatic Round Cheese Cutting Machine",
+                m4_desc: "Equal portions with precise weight for round cheeses (Edam, Gouda...).",
+                m4_f1: "Precise cutting angle control (Stepper motor)",
+                m4_f2: "Precise and constant weight per portion",
+                m4_f3: "Siemens touch screen for easy use",
+                m4_f4: "Food grade Inox AISI 304",
+                about_p1: "We specialize in custom machinery solutions and engineering services for industrial automation, mechanical processing, and manufacturing.",
+                about_p2: "<strong>Our Vision:</strong> Innovation in food machinery to ensure higher quality and efficiency for our clients.",
+                contact_title: "Contact Us Now",
+                contact_sub: "Our team is ready to answer your inquiries and provide the right solutions.",
+                footer: "© 2024 SARL DISKA MACHINERY. All rights reserved."
+            },
+            fr: {
+                header_sub: "ENGINEERING & MACHINERY MANUFACTURING",
+                nav_home: "Accueil",
+                nav_services: "Services",
+                nav_machines: "Machines",
+                nav_about: "À Propos",
+                nav_contact: "Contact",
+                hero_title: "Innovation en Machines Alimentaires",
+                hero_desc: "Conception et fabrication de machines d'ingénierie avancées, systèmes d'automatisation industrielle et solutions personnalisées pour l'industrie fromagère avec Inox AISI 304/316.",
+                hero_btn1: "Découvrir nos machines",
+                hero_btn2: "Contactez-nous",
+                services_title: "Nos Services",
+                services_sub: "Solutions intégrées du concept à la fabrication et l'exploitation",
+                srv1_title: "Machines Personnalisées",
+                srv1_desc: "Conception et fabrication de machines spéciales selon les besoins du client.",
+                srv2_title: "Automatisation Industrielle",
+                srv2_desc: "Systèmes de contrôle tactile précis, systèmes hydrauliques et pneumatiques, moteurs Stepper.",
+                srv3_title: "Services d'Ingénierie",
+                srv3_desc: "Conseil en ingénierie, maintenance et mise à niveau des machines industrielles.",
+                machines_title: "Nos Dernières Machines",
+                machines_sub: "Entièrement équipées en inox alimentaire et systèmes de contrôle avancés",
+                m1_title: "Machine à Couper le Fromage Hydraulique",
+                m1_desc: "Conçue pour une coupe précise et à haute capacité pour tous les types de fromage.",
+                m1_f1: "Système hydraulique puissant et stable",
+                m1_f2: "Structure en inox AISI 304/316",
+                m1_f3: "Coupe propre et uniforme",
+                m2_title: "Machine à Fondre la Cire et Trempage du Fromage",
+                m2_desc: "Idéale pour les fromages Edam, Gouda et similaires pour un enrobage parfait.",
+                m2_f1: "Contrôle automatique de la température de la cire",
+                m2_f2: "Contrôle automatique du temps de trempage",
+                m2_f3: "Système de contrôle pneumatique",
+                m3_title: "Machine à Couper le Fromage HC-25P",
+                m3_desc: "Notre nouveau produit pour couper Cheddar, Gouda, Edam et fromages similaires.",
+                m3_f1: "Haute productivité et coupe de précision",
+                m3_f2: "Système pneumatique",
+                m3_f3: "Adaptable à différentes tailles",
+                m4_title: "Machine Automatique de Découpe de Fromages Ronds",
+                m4_desc: "Des portions égales avec un poids précis pour fromages ronds (Edam, Gouda...).",
+                m4_f1: "Contrôle précis de l'angle de coupe (moteur Stepper)",
+                m4_f2: "Pesée précise des portions",
+                m4_f3: "Écran tactile Siemens intuitif",
+                m4_f4: "Inox alimentaire AISI 304",
+                about_p1: "Nous sommes spécialisés dans les solutions de machines personnalisées et les services d'ingénierie pour l'automatisation industrielle.",
+                about_p2: "<strong>Notre Vision :</strong> L'innovation dans les machines alimentaires pour garantir une meilleure qualité à nos clients.",
+                contact_title: "Contactez-nous",
+                contact_sub: "Notre équipe est prête à répondre à vos questions et à fournir les bonnes solutions.",
+                footer: "© 2024 SARL DISKA MACHINERY. Tous droits réservés."
+            }
+        };
+
+        function setLang(lang) {
+            // Change direction
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Translate all elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
